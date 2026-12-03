@@ -7,6 +7,13 @@ Edit **[docs/manual.html](docs/manual.html)** to change the manual. Styles are i
 them. Push changes to `main` for Netlify to publish them automatically once the
 repository is linked.
 
+Automatic publishing is connected through a GitHub **push webhook** and a Netlify
+**build hook**, configured in the two services' settings. The hook always builds
+`main`; a push to another branch also requests a build of `main`. The hook URL is
+kept out of public source files. This connection works independently of the
+Netlify GitHub App's repository selection. Do not remove the push webhook unless
+you replace it with a working deployment trigger.
+
 This is a static website. No package installation or build command is required.
 Netlify publishes `docs/`, as declared in [netlify.toml](netlify.toml).
 The existing `_redirects` file serves `manual.html` at `/`.
