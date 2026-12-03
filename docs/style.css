@@ -40,3 +40,16 @@ table.minimal thead th { text-align: left; border-bottom: 2px solid #DEE2E6; pad
 table.minimal tbody tr:nth-child(odd) { background-color: #f8f9fa; }
 table.minimal tbody tr:nth-child(even) { background-color: #ffffff; }
 .intro-link { display: inline-block; margin: 0.25rem 0 0.75rem; }
+
+.download-statistics { font-size: 0.875rem; }
+.download-statistics h2 { font-size: 1.125rem; border: 0; padding-bottom: 0; margin-bottom: 0.5rem; }
+.download-statistics table { border-collapse: collapse; width: 100%; max-width: 27rem; font-variant-numeric: tabular-nums; }
+.download-statistics th, .download-statistics td { padding: 0.3rem 0.6rem; text-align: right; white-space: nowrap; }
+.download-statistics th:first-child { padding-left: 0; text-align: left; }
+.download-statistics th:last-child, .download-statistics td:last-child { padding-right: 0; }
+.download-statistics thead { color: #64707b; border-bottom: 1px solid #dee2e6; }
+.download-statistics thead th { font-weight: 400; }
+.download-statistics tbody th { font-weight: 400; }
+.download-statistics-note, .download-statistics-updated { max-width: 27rem; font-size: 0.75rem; line-height: 1.5; color: #64707b; }
+.download-statistics p.download-statistics-note { margin: 0.6rem 0 0.15rem; }
+.download-statistics p.download-statistics-updated { margin: 0 0 1rem; }
