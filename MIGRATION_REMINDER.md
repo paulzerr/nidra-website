@@ -1,12 +1,17 @@
 # Reminder: finish separating the website from NIDRA
 
-The first step is an identical copy of the live website in this repository.
+The website migration was completed on 2026-12-03:
+
+- The public `paulzerr/nidra-website` repository contains the standalone website.
+- The existing Netlify site is linked to this repository's `main` branch,
+  publishing `docs/` with no build command.
+- The first deployment from this repository succeeded. All ten checked live URLs
+  (including `/`, HTML, CSS, images, and favicon) remained byte-for-byte identical.
+
 The original application's `docs/` folder is intentionally retained for now.
 
 After the Netlify switch is verified:
 
-- Confirm `nidra.netlify.app` deploys from `paulzerr/nidra-website`, branch `main`,
-  publish directory `docs`, with no build command.
 - Review any unpublished manual edits still in the original local NIDRA checkout
   and bring the wanted edits here deliberately.
 - Remove the duplicated website files from the NIDRA application repository.
