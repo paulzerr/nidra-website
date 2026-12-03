@@ -18,6 +18,10 @@ This is a static website. No package installation or build command is required.
 Netlify publishes `docs/`, as declared in [netlify.toml](netlify.toml).
 The existing `_redirects` file serves `manual.html` at `/`.
 
+For a local review copy, run `python3 tools/build_preview.py` and open
+`previews/website.html`. Styles and images are embedded in that file. Edit the
+files in `docs/` and regenerate the preview; the preview is not the website source.
+
 The initial website files were copied byte-for-byte from the deployed NIDRA
 source commit `0a564738039194f9049ae10faa01f0a06ae3993e` on 2026-12-03. The HTML,
 CSS, images, and favicon were checked against the live website before migration.

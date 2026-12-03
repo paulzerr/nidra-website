@@ -16,7 +16,7 @@
             <li><a href="#installation">Installation</a></li>
             <li><a href="#preparing-data">Preparing your data</a></li>
             <li><a href="#gui-walkthrough">GUI guide</a></li>
-            <li><a href="#model-performance">Model validation</a></li>
+            <li><a href="#model-performance">Sleep Scoring Models</a></li>
             <li><a href="#understanding-results">Understanding results</a></li>
             <li><a href="#python-package">Python endpoints</a></li>
             <li><a href="#faq">FAQ & troubleshooting</a></li>            
@@ -26,19 +26,21 @@
         </ul>
     </nav>
     <main class="content">
-        <section id="introduction">
+        <section id="introduction" class="intro-hero">
             <div class="intro-container">
                 <div class="intro-logo">
                     <img src="logo.png" alt="NIDRA Logo" class="logo">
                 </div>
-                <div>
-                    <h1>NIDRA v0.2.3 - super simple sleep scoring</h1>
+                <div class="intro-lead">
+                    <h1>NIDRA - super simple sleep scoring</h1>
                     <a href="https://github.com/paulzerr/nidra" class="intro-link">https://github.com/paulzerr/nidra</a>
                     <p>An easy way to use powerful machine learning models to autoscore sleep recordings with excellent accuracy. No programming required, but Python endpoints are available. NIDRA can accurately score recordings from 2-channel EEG wearables such as ZMax (using ez6 and ez6moe models), as well as full PSG recordings (using U-Sleep 2.0 via sleepyland).</p>
-
-                    <p><h2><strong>Download <a href="https://github.com/paulzerr/nidra/releases/latest/download/NIDRA_installer.exe"> >> NIDRA for Windows 10/11 <<</a> </strong></h1></p>
-                <p></p>
-                <br>
+                </div>
+                <div class="hero-cta-row">
+                    <div class="hero-download">
+                        <p class="download-cta"><strong><a href="https://github.com/paulzerr/nidra/releases/latest/download/NIDRA_installer.exe">Download NIDRA v0.2.3 (Windows)</a></strong></p>
+                        <p class="download-note"><a href="#install-with-pip">On Linux and macOS, install the Python package.</a></p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -46,10 +48,10 @@
         <section id="installation">
             <h2>Installation</h2>
             <h3>Option 1: Standalone installer</h3>
-            <p>The easiest way to use NIDRA on Windows is to <a href="https://github.com/paulzerr/nidra/releases/latest/download/NIDRA.exe">download</a> the portable self-extracting archive which requires no installation.</p>
+            <p>The easiest way to use NIDRA on Windows is to <a href="https://github.com/paulzerr/nidra/releases/latest/download/NIDRA_installer.exe">download</a> the portable self-extracting archive which requires no installation.</p>
 <p><strong>Note:</strong> due to the restrictive environment of Windows, you may see a "Search on app store" popup window. Click "No". You may also see the blue Smartscreen warning. In that case click "More info" and then "run anyway". Should this fail, try installing via pip (see below).</p>
 
-            <h3>Option 2: Install with pip</h3>
+            <h3 id="install-with-pip">Option 2: Install with pip</h3>
             <p>It is highly recommended to create a clean virtual environment to install NIDRA. This prevents conflicts with other packages. Python 3.10 recommended.</p>
             <p><strong>Windows:</strong></p>
             <pre><code>python -m venv nidra-env
@@ -139,14 +141,10 @@ forehead_study/
 
 
         <section id="model-performance">
-            <h2>Model validation and performance</h2>
+            <h2>Sleep Scoring Models</h2>
             <p>The models included in NIDRA have been rigorously validated against manually scored data from human experts. Below is a summary of their performance.</p>
             <h3>ezscore-f (ez6 and ez6moe) for wearable forehead EEG</h3>
-            <p><code>ez6moe</code> is recommended for its high accuracy. This model will take approximately 30 seconds to score one night. Alternatively, use <code>ez6</code>, which runs in about 5 seconds, but has slightly lower accuracy. This is mostly useful for testing purposes or real-time applications.
-                The confusion matrix below shows the <code>ez6moe</code> model's predictions (y-axis) versus the expert labels (x-axis). The diagonal represents correct classifications. The model shows high agreement with the expert scorer, particularly for Wake, N2, and REM sleep. For further details, please see the <a href="https://www.biorxiv.org/content/10.1101/2025.06.02.657451v1">ezscore-f paper</a>.</p>
-            <img src="matrix.png" alt="Confusion matrix of the ez6moe model" style="width: 60%; max-width: 600px; display: block; margin: 20px 0;">
-            <p><b>Fig.2</b> - Confusion matrix (vs. manually scored PSG) of the artefact-aware ez6moe model.</p>
-            <p>Key performance metrics, such as accuracy and Cohen's Kappa (a measure of inter-rater agreement), are comparable to the agreement levels seen between different human experts. For full details, please refer to the original publication.</p>
+            <p><code>ez6moe</code> is recommended for its high accuracy. This model will take approximately 30 seconds to score one night. Alternatively, use <code>ez6</code>, which runs in about 5 seconds, but has slightly lower accuracy. This is mostly useful for testing purposes or real-time applications. For further details, please see the <a href="https://www.biorxiv.org/content/10.1101/2025.06.02.657451v1">ezscore-f paper</a>.</p>
             <h3>U-Sleep for PSG</h3>
             <p>The U-Sleep model is a well-established, state-of-the-art algorithm for PSG sleep scoring. The version used in NIDRA (<code>u-sleep-nsrr-2024</code>) is a robust implementation trained on a large dataset. It demonstrates high performance across diverse populations and recording conditions. For detailed performance metrics, please see the original <a href="https://www.nature.com/articles/s41746-021-00440-5">U-Sleep</a> and <a href="https://arxiv.org/abs/2506.08574v1">SLEEPYLAND</a> publications.</p>
         </section>
