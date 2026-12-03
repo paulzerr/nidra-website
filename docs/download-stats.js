@@ -25,27 +25,24 @@
       // Validate dates before replacing the bundled, offline-readable snapshot.
       const updated = data.updated_at ? date.format(new Date(data.updated_at)) : null;
       const historyStart = pypi.history_start ? date.format(new Date(pypi.history_start)) : null;
+      const since = pypi.history_start ? new Date(pypi.history_start) : null;
+      const shortSince = since ? `${since.getUTCDate()}-${since.getUTCMonth() + 1}-${String(since.getUTCFullYear()).slice(-2)}` : null;
       const period = data.period ? `${data.period.start} through ${data.period.end} (UTC)` : "";
       const month = github.last_30_days;
       cell("github-total").textContent = show(github.total);
-      cell("github-total").title = `Published release assets; snapshot ${github.as_of || "unavailable"}`;
+      cell("github-total").title = `All-time downloads of published release assets; snapshot ${github.as_of || "unavailable"}`;
       cell("github-month").textContent = (month.value !== null && month.status === "approximate" ? "≈" : "") + show(month.value);
       cell("github-month").title = month.value === null
         ? "A complete 30-day counter history is not available yet"
         : `Daily counter snapshots: ${month.from} through ${month.through}`;
-      cell("pypi-total").textContent = (pypi.total !== null && pypi.total_is_lower_bound ? "≥" : "") + show(pypi.total);
-      cell("pypi-total").title = historyStart ? `Available history since ${historyStart}; mirrors excluded` : "History unavailable";
+      cell("pypi-total").textContent = show(pypi.total);
+      cell("pypi-total").title = historyStart ? `Recorded downloads since ${historyStart}; mirrors excluded` : "History unavailable";
+      cell("total-period").textContent = shortSince ? `(PyPI since ${shortSince})` : "(PyPI recorded history)";
       cell("pypi-month").textContent = show(pypi.last_30_days);
       cell("pypi-month").title = period + "; mirrors excluded";
 
-      const notes = [];
-      if (pypi.total_is_lower_bound && historyStart) notes.push(`PyPI total: available history since ${historyStart}.`);
-      if (month.value === null) notes.push(month.status === "collecting_history"
-        ? "GitHub 30-day history is collecting." : "GitHub 30-day count unavailable.");
-      if (github.status === "error" || pypi.status === "error") notes.push("Some counts use an earlier snapshot.");
-      section.querySelector(".download-statistics-note").textContent = notes.join(" ");
       section.querySelector(".download-statistics-updated").textContent = updated
-        ? `Updated ${updated} · PyPI mirrors excluded.` : "Snapshot date unavailable.";
+        ? `Last updated ${updated}` : "Last updated: unavailable";
     })
     .catch(() => {
       // A local file or network failure retains the dated HTML snapshot.

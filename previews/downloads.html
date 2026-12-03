@@ -6,6 +6,7 @@
   <title>NIDRA download statistics preview</title>
   <style>
 
+:root { --link-dark: #153f5e; }
 html { scroll-behavior: smooth; }
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -13,7 +14,7 @@ body {
 }
 .sidebar {
   width: 15%; position: fixed; top: 0; left: 0; height: 100%;
-  background: #F8F9FA; border-right: 1px solid #DEE2E6; padding: 2rem; box-sizing: border-box; overflow-y: auto;
+  background: #F8F9FA; padding: 2rem; box-sizing: border-box; overflow-y: auto;
 }
 .sidebar ul { list-style: none; padding: 0; margin: 0; }
 .sidebar li { margin-bottom: 1em; } .sidebar li:last-child { margin-bottom: 0; }
@@ -22,8 +23,35 @@ body {
 .content { margin-left: 15%; padding: 2rem 8rem; }
 section { padding-top: 2rem; margin-bottom: 2rem; border-bottom: 1px solid #DEE2E6; }
 section:last-child { border-bottom: none; }
-.intro-container { display: grid; grid-template-columns: 30% auto; gap: 4rem; align-items: start; }
-.logo { display: block; width: 100%; margin: 0 auto 1rem; mix-blend-mode: multiply; }
+.intro-hero { padding-top: 0; border-bottom: none; }
+.intro-container {
+  display: grid;
+  grid-template-columns: minmax(260px, 36%) 1fr;
+  grid-template-areas: "logo lead" "download download";
+  gap: 1.25rem;
+  align-items: center;
+}
+.intro-logo { grid-area: logo; max-width: 520px; }
+.logo { display: block; width: 100%; margin: 0; mix-blend-mode: multiply; }
+.intro-lead { grid-area: lead; min-width: 0; max-width: 61rem; }
+.intro-lead h1 { font-size: clamp(2.1rem, 2.7vw, 3.2rem); line-height: 1.2; margin: 0 0 1rem; color: #23272B; }
+.hero-cta-row { grid-area: download; display: flex; justify-content: center; margin-top: 2rem; }
+.hero-download { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 100%; }
+.download-cta { max-width: 100%; font-size: 40px; line-height: 1.15; margin: 0 0 1rem; text-align: center; }
+.download-cta a {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0.35em 0.7em;
+  border-radius: 0.4rem;
+  background: #f5f7f8;
+  color: var(--link-dark);
+  white-space: nowrap;
+  transition: background-color 160ms ease;
+}
+.download-cta a:hover { background: #e7ebee; text-decoration: none; }
+.download-note { font-size: 0.95rem; color: #4b5563; text-align: center; margin-top: 0.3rem; }
+.download-note a { color: var(--link-dark); }
 #introduction h2 { text-align: left; border-bottom: none; margin-bottom: 0; padding-bottom: 0.25rem; }
 h2 { font-size: 2rem; margin-top: 0; padding-bottom: 0.5rem; border-bottom: 1px solid #DEE2E6; color: #2d2b4e; }
 h3 { font-size: 1.5rem; color: #343A40; }
@@ -36,9 +64,21 @@ code {
 }
 pre { background: #E9ECEF; border: 1px solid #DEE2E6; border-radius: 4px; padding: 1rem; white-space: pre-wrap; word-wrap: break-word; }
 pre code { background: transparent; padding: 0; font-size: 100%; }
+@media (max-width: 1100px) {
+  .content { padding: 2rem 3rem; }
+  .download-cta { font-size: clamp(1.1rem, 3vw, 2.5rem); }
+}
 @media (max-width: 768px) {
   .sidebar { display: none; }
   .content { margin-left: 0; padding: 2rem 1.5rem; }
+  .intro-container { grid-template-columns: 1fr; grid-template-areas: "logo" "lead" "download"; gap: 2rem; align-items: start; }
+  .intro-logo { max-width: 340px; margin: 0 auto; }
+  .intro-lead h1, .intro-lead .intro-link { text-align: center; }
+  .intro-lead .intro-link { display: block; }
+  .hero-cta-row { margin-top: 0; }
+}
+@media (max-width: 480px) {
+  .download-cta a { white-space: normal; }
 }
 
 table.minimal { border-collapse: collapse; width: 100%; }
@@ -46,7 +86,7 @@ table.minimal th, table.minimal td { padding: 0.75rem 0.5rem; }
 table.minimal thead th { text-align: left; border-bottom: 2px solid #DEE2E6; padding-bottom: 1rem; }
 table.minimal tbody tr:nth-child(odd) { background-color: #f8f9fa; }
 table.minimal tbody tr:nth-child(even) { background-color: #ffffff; }
-.intro-link { display: inline-block; margin: 0.25rem 0 0.75rem; }
+.intro-link { display: inline-block; margin: 0.35rem 0 0; font-size: 1.35rem; font-weight: 600; overflow-wrap: anywhere; }
 
 .download-statistics { font-size: 0.875rem; }
 .download-statistics h2 { font-size: 1.125rem; border: 0; padding-bottom: 0; margin-bottom: 0.5rem; }
@@ -57,9 +97,9 @@ table.minimal tbody tr:nth-child(even) { background-color: #ffffff; }
 .download-statistics thead { color: #64707b; border-bottom: 1px solid #dee2e6; }
 .download-statistics thead th { font-weight: 400; }
 .download-statistics tbody th { font-weight: 400; }
-.download-statistics-note, .download-statistics-updated { max-width: 27rem; font-size: 0.75rem; line-height: 1.5; color: #64707b; }
-.download-statistics p.download-statistics-note { margin: 0.6rem 0 0.15rem; }
-.download-statistics p.download-statistics-updated { margin: 0 0 1rem; }
+.download-statistics-updated { max-width: 27rem; font-size: 0.75rem; line-height: 1.5; color: #64707b; }
+.download-statistics p.download-statistics-updated { margin: 0.6rem 0 1rem; }
+.download-statistics-period { display: block; font-size: 0.65rem; line-height: 1.5; }
 
 main { max-width: 48rem; margin: 3rem auto; padding: 0 1.5rem; }
 </style>
@@ -68,25 +108,24 @@ main { max-width: 48rem; margin: 3rem auto; padding: 0 1.5rem; }
   <main>
         <section id="download-statistics" class="download-statistics" aria-labelledby="download-statistics-title">
             <h2 id="download-statistics-title">Downloads</h2>
-            <table aria-describedby="download-statistics-note download-statistics-updated">
+            <table aria-describedby="download-statistics-updated">
                 <thead>
-                    <tr><th scope="col">Source</th><th scope="col">Total</th><th scope="col">Last 30 days</th></tr>
+                    <tr><th scope="col">Source</th><th scope="col">Total <span data-downloads="total-period" class="download-statistics-period">(PyPI since 5-6-26)</span></th><th scope="col">Last 30 days</th></tr>
                 </thead>
                 <tbody>
                     <tr>
                         <th scope="row"><a href="https://github.com/paulzerr/nidra/releases">GitHub</a></th>
-                        <td data-downloads="github-total">122</td>
+                        <td data-downloads="github-total" title="All-time downloads of currently published release assets">122</td>
                         <td data-downloads="github-month" title="Collecting 30 days of counter history">—</td>
                     </tr>
                     <tr>
                         <th scope="row"><a href="https://pypi.org/project/nidra/">PyPI</a></th>
-                        <td data-downloads="pypi-total" title="At least 308 downloads; available history since 5 Jun 2026">≥308</td>
+                        <td data-downloads="pypi-total" title="308 recorded downloads since 5 Jun 2026; mirrors excluded">308</td>
                         <td data-downloads="pypi-month" title="3 Nov–2 Dec 2026, UTC; mirrors excluded">59</td>
                     </tr>
                 </tbody>
             </table>
-            <p id="download-statistics-note" class="download-statistics-note">PyPI total: available history since 5 Jun 2026. GitHub 30-day history is collecting.</p>
-            <p id="download-statistics-updated" class="download-statistics-updated">Updated 3 Dec 2026 · PyPI mirrors excluded.</p>
+            <p id="download-statistics-updated" class="download-statistics-updated">Last updated 3 Dec 2026</p>
         </section>
 
         <section id="license">
