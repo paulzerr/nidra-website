@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T11:45:32.265802Z",
+  "updated_at": "2026-12-03T11:45:32.669228Z",
   "period": {
     "start": "2026-11-03",
     "end": "2026-12-02",
@@ -12,15 +12,23 @@
       "value": null,
       "status": "collecting_history"
     },
+    "traffic": {
+      "window_days": 14,
+      "as_of": "2026-12-03T11:45:32.669228Z",
+      "clones_14d_total": 29,
+      "clones_14d_unique": 27,
+      "views_14d_total": 17,
+      "views_14d_unique": 10
+    },
     "as_of": "2026-12-03T11:45:32.265802Z",
     "status": "ok",
     "total_basis": "currently_published_release_assets"
   },
   "pypi": {
-    "total": 308,
+    "total": 1464,
     "total_is_lower_bound": true,
     "last_30_days": 59,
-    "history_start": "2026-06-05",
+    "history_start": "2025-10-01",
     "history_end": "2026-12-02",
     "as_of": "2026-12-03T11:24:51.912101Z",
     "status": "ok"

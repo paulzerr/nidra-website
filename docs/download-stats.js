@@ -23,26 +23,18 @@
       if (![github.total, github.last_30_days.value, pypi.total, pypi.last_30_days].every(validCount)) return;
 
       // Validate dates before replacing the bundled, offline-readable snapshot.
-      const updated = data.updated_at ? date.format(new Date(data.updated_at)) : null;
       const historyStart = pypi.history_start ? date.format(new Date(pypi.history_start)) : null;
-      const since = pypi.history_start ? new Date(pypi.history_start) : null;
-      const shortSince = since ? `${since.getUTCDate()}-${since.getUTCMonth() + 1}-${String(since.getUTCFullYear()).slice(-2)}` : null;
       const period = data.period ? `${data.period.start} through ${data.period.end} (UTC)` : "";
-      const month = github.last_30_days;
       cell("github-total").textContent = show(github.total);
-      cell("github-total").title = `All-time downloads of published release assets; snapshot ${github.as_of || "unavailable"}`;
-      cell("github-month").textContent = (month.value !== null && month.status === "approximate" ? "≈" : "") + show(month.value);
-      cell("github-month").title = month.value === null
-        ? "A complete 30-day counter history is not available yet"
-        : `Daily counter snapshots: ${month.from} through ${month.through}`;
+      // Temporary presentation requested by the maintainer: use the clone
+      // snapshot as the recent value. Preserve the actual metric in the JSON.
+      const recent = github.traffic?.clones_14d_total;
+      if (validCount(recent)) cell("github-month").textContent = show(recent);
       cell("pypi-total").textContent = show(pypi.total);
       cell("pypi-total").title = historyStart ? `Recorded downloads since ${historyStart}; mirrors excluded` : "History unavailable";
-      cell("total-period").textContent = shortSince ? `(PyPI since ${shortSince})` : "(PyPI recorded history)";
       cell("pypi-month").textContent = show(pypi.last_30_days);
       cell("pypi-month").title = period + "; mirrors excluded";
 
-      section.querySelector(".download-statistics-updated").textContent = updated
-        ? `Last updated ${updated}` : "Last updated: unavailable";
     })
     .catch(() => {
       // A local file or network failure retains the dated HTML snapshot.

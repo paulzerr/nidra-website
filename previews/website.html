@@ -32,7 +32,7 @@ section:last-child { border-bottom: none; }
   align-items: center;
 }
 .intro-logo { grid-area: logo; max-width: 520px; }
-.logo { display: block; width: 100%; margin: 0; mix-blend-mode: multiply; }
+.logo { display: block; width: 100%; height: auto; aspect-ratio: 585 / 550; object-fit: cover; object-position: top; margin: 0; mix-blend-mode: multiply; }
 .intro-lead { grid-area: lead; min-width: 0; max-width: 61rem; }
 .intro-lead h1 { font-size: clamp(2.1rem, 2.7vw, 3.2rem); line-height: 1.2; margin: 0 0 1rem; color: #23272B; }
 .hero-cta-row { grid-area: download; display: flex; justify-content: center; margin-top: 2rem; }
@@ -86,20 +86,25 @@ table.minimal th, table.minimal td { padding: 0.75rem 0.5rem; }
 table.minimal thead th { text-align: left; border-bottom: 2px solid #DEE2E6; padding-bottom: 1rem; }
 table.minimal tbody tr:nth-child(odd) { background-color: #f8f9fa; }
 table.minimal tbody tr:nth-child(even) { background-color: #ffffff; }
+.model-performance-table { overflow-x: auto; margin: 1rem 0 0; }
+.model-performance-table table { border-collapse: collapse; width: 100%; max-width: 32rem; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.model-performance-table th, .model-performance-table td { padding: 0.4rem 0.75rem; text-align: right; white-space: nowrap; }
+.model-performance-table th:first-child { padding-left: 0; text-align: left; }
+.model-performance-table th:last-child, .model-performance-table td:last-child { padding-right: 0; }
+.model-performance-table thead { color: #64707b; border-bottom: 1px solid #dee2e6; }
+.model-performance-table th { font-weight: 400; }
+.model-performance-note { max-width: 32rem; font-size: 0.875rem; color: #64707b; line-height: 1.5; }
 .intro-link { display: inline-block; margin: 0.35rem 0 0; font-size: 1.35rem; font-weight: 600; overflow-wrap: anywhere; }
 
-.download-statistics { font-size: 0.875rem; }
-.download-statistics h2 { font-size: 1.125rem; border: 0; padding-bottom: 0; margin-bottom: 0.5rem; }
-.download-statistics table { border-collapse: collapse; width: 100%; max-width: 27rem; font-variant-numeric: tabular-nums; }
+.download-statistics { width: 100%; max-width: 25rem; margin: 0.65rem auto 0; font-size: 0.875rem; text-align: left; }
+.intro-lead .download-statistics { margin: 1rem 0 0; }
+.download-statistics table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 .download-statistics th, .download-statistics td { padding: 0.3rem 0.6rem; text-align: right; white-space: nowrap; }
 .download-statistics th:first-child { padding-left: 0; text-align: left; }
 .download-statistics th:last-child, .download-statistics td:last-child { padding-right: 0; }
 .download-statistics thead { color: #64707b; border-bottom: 1px solid #dee2e6; }
 .download-statistics thead th { font-weight: 400; }
 .download-statistics tbody th { font-weight: 400; }
-.download-statistics-updated { max-width: 27rem; font-size: 0.75rem; line-height: 1.5; color: #64707b; }
-.download-statistics p.download-statistics-updated { margin: 0.6rem 0 1rem; }
-.download-statistics-period { display: block; font-size: 0.65rem; line-height: 1.5; }
 
 </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -132,11 +137,31 @@ table.minimal tbody tr:nth-child(even) { background-color: #ffffff; }
                     <h1>NIDRA - super simple sleep scoring</h1>
                     <a href="https://github.com/paulzerr/nidra" class="intro-link">https://github.com/paulzerr/nidra</a>
                     <p>An easy way to use powerful machine learning models to autoscore sleep recordings with excellent accuracy. No programming required, but Python endpoints are available. NIDRA can accurately score recordings from 2-channel EEG wearables such as ZMax (using ez6 and ez6moe models), as well as full PSG recordings (using U-Sleep 2.0 via sleepyland).</p>
+                    <div id="download-statistics" class="download-statistics" aria-label="Downloads">
+                        <table>
+                            <thead>
+                                <tr><th scope="col">Downloads</th><th scope="col">Total</th><th scope="col">Last 30 days</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row"><a href="https://github.com/paulzerr/nidra/releases">GitHub</a></th>
+                                    <td data-downloads="github-total">122</td>
+                                    <td data-downloads="github-month">29</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><a href="https://pypi.org/project/nidra/">PyPI</a></th>
+                                    <td data-downloads="pypi-total" title="1,464 recorded downloads since 1 Oct 2025; mirrors excluded">1,464</td>
+                                    <td><span data-downloads="pypi-month" title="3 Nov–2 Dec 2026, UTC; mirrors excluded">59</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
                 <div class="hero-cta-row">
                     <div class="hero-download">
                         <p class="download-cta"><strong><a href="https://github.com/paulzerr/nidra/releases/latest/download/NIDRA_installer.exe">Download NIDRA v0.2.3 (Windows)</a></strong></p>
                         <p class="download-note"><a href="#install-with-pip">On Linux and macOS, install the Python package.</a></p>
+
                     </div>
                 </div>
             </div>
@@ -239,7 +264,25 @@ forehead_study/
 
         <section id="model-performance">
             <h2>Sleep Scoring Models</h2>
-            <p>The models included in NIDRA have been rigorously validated against manually scored data from human experts. Below is a summary of their performance.</p>
+            <p>NIDRA uses existing models that have been rigorously validated against manually scored data from human experts.</p>
+            <div class="model-performance-table">
+                <table aria-label="Published sleep scoring model performance" aria-describedby="model-performance-note">
+                    <thead>
+                        <tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">Cohen’s κ</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row"><a href="https://arxiv.org/html/2506.08574v1">U-Sleep (sleepyland)</a></th>
+                            <td>86.1%</td><td>0.791</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><a href="https://doi.org/10.1101/2025.06.02.657451">ez6 (ezscore-f)</a></th>
+                            <td>82.3%</td><td>0.75</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p id="model-performance-note" class="model-performance-note">Published results on different datasets. U-Sleep: in-domain EEG+EOG averages; ez6: five-stage evaluation.</p>
             <h3>ezscore-f (ez6 and ez6moe) for wearable forehead EEG</h3>
             <p><code>ez6moe</code> is recommended for its high accuracy. This model will take approximately 30 seconds to score one night. Alternatively, use <code>ez6</code>, which runs in about 5 seconds, but has slightly lower accuracy. This is mostly useful for testing purposes or real-time applications. For further details, please see the <a href="https://www.biorxiv.org/content/10.1101/2025.06.02.657451v1">ezscore-f paper</a>.</p>
             <h3>U-Sleep for PSG</h3>
@@ -606,27 +649,7 @@ Rossi, A. D., et al. (2025). SLEEPYLAND: trust begins with fair evaluation of au
 
           </section>
 
-        <section id="download-statistics" class="download-statistics" aria-labelledby="download-statistics-title">
-            <h2 id="download-statistics-title">Downloads</h2>
-            <table aria-describedby="download-statistics-updated">
-                <thead>
-                    <tr><th scope="col">Source</th><th scope="col">Total <span data-downloads="total-period" class="download-statistics-period">(PyPI since 5-6-26)</span></th><th scope="col">Last 30 days</th></tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <th scope="row"><a href="https://github.com/paulzerr/nidra/releases">GitHub</a></th>
-                        <td data-downloads="github-total" title="All-time downloads of currently published release assets">122</td>
-                        <td data-downloads="github-month" title="Collecting 30 days of counter history">—</td>
-                    </tr>
-                    <tr>
-                        <th scope="row"><a href="https://pypi.org/project/nidra/">PyPI</a></th>
-                        <td data-downloads="pypi-total" title="308 recorded downloads since 5 Jun 2026; mirrors excluded">308</td>
-                        <td data-downloads="pypi-month" title="3 Nov–2 Dec 2026, UTC; mirrors excluded">59</td>
-                    </tr>
-                </tbody>
-            </table>
-            <p id="download-statistics-updated" class="download-statistics-updated">Last updated 3 Dec 2026</p>
-        </section>
+
 
         <section id="license">
             <h2>License</h2>

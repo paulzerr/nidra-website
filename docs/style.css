@@ -25,7 +25,7 @@ section:last-child { border-bottom: none; }
   align-items: center;
 }
 .intro-logo { grid-area: logo; max-width: 520px; }
-.logo { display: block; width: 100%; margin: 0; mix-blend-mode: multiply; }
+.logo { display: block; width: 100%; height: auto; aspect-ratio: 585 / 550; object-fit: cover; object-position: top; margin: 0; mix-blend-mode: multiply; }
 .intro-lead { grid-area: lead; min-width: 0; max-width: 61rem; }
 .intro-lead h1 { font-size: clamp(2.1rem, 2.7vw, 3.2rem); line-height: 1.2; margin: 0 0 1rem; color: #23272B; }
 .hero-cta-row { grid-area: download; display: flex; justify-content: center; margin-top: 2rem; }
@@ -79,17 +79,22 @@ table.minimal th, table.minimal td { padding: 0.75rem 0.5rem; }
 table.minimal thead th { text-align: left; border-bottom: 2px solid #DEE2E6; padding-bottom: 1rem; }
 table.minimal tbody tr:nth-child(odd) { background-color: #f8f9fa; }
 table.minimal tbody tr:nth-child(even) { background-color: #ffffff; }
+.model-performance-table { overflow-x: auto; margin: 1rem 0 0; }
+.model-performance-table table { border-collapse: collapse; width: 100%; max-width: 32rem; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.model-performance-table th, .model-performance-table td { padding: 0.4rem 0.75rem; text-align: right; white-space: nowrap; }
+.model-performance-table th:first-child { padding-left: 0; text-align: left; }
+.model-performance-table th:last-child, .model-performance-table td:last-child { padding-right: 0; }
+.model-performance-table thead { color: #64707b; border-bottom: 1px solid #dee2e6; }
+.model-performance-table th { font-weight: 400; }
+.model-performance-note { max-width: 32rem; font-size: 0.875rem; color: #64707b; line-height: 1.5; }
 .intro-link { display: inline-block; margin: 0.35rem 0 0; font-size: 1.35rem; font-weight: 600; overflow-wrap: anywhere; }
 
-.download-statistics { font-size: 0.875rem; }
-.download-statistics h2 { font-size: 1.125rem; border: 0; padding-bottom: 0; margin-bottom: 0.5rem; }
-.download-statistics table { border-collapse: collapse; width: 100%; max-width: 27rem; font-variant-numeric: tabular-nums; }
+.download-statistics { width: 100%; max-width: 25rem; margin: 0.65rem auto 0; font-size: 0.875rem; text-align: left; }
+.intro-lead .download-statistics { margin: 1rem 0 0; }
+.download-statistics table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 .download-statistics th, .download-statistics td { padding: 0.3rem 0.6rem; text-align: right; white-space: nowrap; }
 .download-statistics th:first-child { padding-left: 0; text-align: left; }
 .download-statistics th:last-child, .download-statistics td:last-child { padding-right: 0; }
 .download-statistics thead { color: #64707b; border-bottom: 1px solid #dee2e6; }
 .download-statistics thead th { font-weight: 400; }
 .download-statistics tbody th { font-weight: 400; }
-.download-statistics-updated { max-width: 27rem; font-size: 0.75rem; line-height: 1.5; color: #64707b; }
-.download-statistics p.download-statistics-updated { margin: 0.6rem 0 1rem; }
-.download-statistics-period { display: block; font-size: 0.65rem; line-height: 1.5; }
