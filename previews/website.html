@@ -33,8 +33,8 @@ section:last-child { border-bottom: none; }
 }
 .intro-logo { grid-area: logo; max-width: 520px; }
 .logo { display: block; width: 100%; height: auto; aspect-ratio: 585 / 550; object-fit: cover; object-position: top; margin: 0; mix-blend-mode: multiply; }
-.intro-lead { grid-area: lead; min-width: 0; max-width: 61rem; }
-.intro-lead h1 { font-size: clamp(2.1rem, 2.7vw, 3.2rem); line-height: 1.2; margin: 0 0 1rem; color: #23272B; }
+.intro-lead { grid-area: lead; min-width: 0; max-width: 61rem; container-type: inline-size; }
+.intro-lead h1 { font-size: clamp(1rem, 5cqi, 3.2rem); line-height: 1.2; white-space: nowrap; margin: 0 0 1rem; color: #23272B; }
 .hero-cta-row { grid-area: download; display: flex; justify-content: center; margin-top: 2rem; }
 .hero-download { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 100%; }
 .download-cta { max-width: 100%; font-size: 40px; line-height: 1.15; margin: 0 0 1rem; text-align: center; }
@@ -74,6 +74,7 @@ pre code { background: transparent; padding: 0; font-size: 100%; }
   .intro-container { grid-template-columns: 1fr; grid-template-areas: "logo" "lead" "download"; gap: 2rem; align-items: start; }
   .intro-logo { max-width: 340px; margin: 0 auto; }
   .intro-lead h1, .intro-lead .intro-link { text-align: center; }
+  .intro-lead h1 { font-size: clamp(1.6rem, 6vw, 2.1rem); white-space: normal; }
   .intro-lead .intro-link { display: block; }
   .hero-cta-row { margin-top: 0; }
 }
